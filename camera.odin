@@ -1,4 +1,4 @@
-package wave_simulation
+package wave_sim
 
 import glm "core:math/linalg/glsl"
 
@@ -9,6 +9,8 @@ SENSITIVITY ::  0.05
 ZOOM        ::  45
 
 Camera_Movement :: enum {
+    Up,
+    Down,
     Forward,
     Backward,
     Right,
@@ -31,7 +33,7 @@ Camera :: struct {
 }
 
 init_camera :: proc(
-    position       := glm.vec3{0, 0, 3},
+    position       := glm.vec3{0, 4, 0},
     up             := glm.vec3{0, 1, 0},
     yaw            : f32 = YAW,
     pitch          : f32 = PITCH,
@@ -69,6 +71,10 @@ process_mouse_movement :: proc(c: ^Camera,
 process_keyboard :: proc(c: ^Camera, direction: Camera_Movement, dt: f32) {
     velocity := c.movement_speed * dt
     switch direction {
+    case .Up:
+        c.position += c.up * velocity
+    case .Down:
+        c.position -= c.up * velocity
     case .Forward:
         c.position += c.front * velocity
     case .Backward:
